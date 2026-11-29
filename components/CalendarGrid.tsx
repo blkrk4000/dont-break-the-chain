@@ -160,7 +160,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
       
       {/* Header */}
       <div className={`flex-none px-4 py-2 border-b bg-white dark:bg-slate-900 flex justify-between items-center shadow-sm z-10 h-14 transition-colors ${isFocused ? 'border-slate-200 dark:border-slate-800' : 'border-slate-200 dark:border-slate-800 opacity-90'}`}>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
             <button 
                 onClick={toggleSidebar}
                 className="p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 rounded-md transition-colors"
@@ -168,16 +168,16 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             >
                 {isSidebarOpen ? <PanelLeftClose size={20} /> : <PanelLeft size={20} />}
             </button>
-            <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-baseline gap-2">
-                <span>{habit.name}</span>
+            <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-baseline gap-2 min-w-0">
+                <span className="truncate">{habit.name}</span>
                 {habit.archived && <span className="text-[10px] px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-500 rounded-full uppercase tracking-wider font-bold">Archiviert</span>}
-                <span className="text-slate-400 font-normal text-sm">
+                <span className="text-slate-400 font-normal text-sm shrink-0">
                     {viewMode === 'year' ? `/ ${format(currentDate, 'yyyy')}` : `/ ${format(focusedDate, 'MMMM yyyy', { locale: de })}`}
                 </span>
             </h2>
         </div>
         
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {isFocused && <div className="hidden md:block text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-400 font-mono">TAB to Sidebar</div>}
             
             {/* View Switcher */}

@@ -55,7 +55,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [activeModal, setActiveModal] = useState<ModalType>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const activeHabit = habits.find(h => h.id === activeHabitId);
-  const APP_VERSION = "v1.0.0";
+  const APP_VERSION = "v1.0.1";
 
   const getModalTitle = () => {
     switch (activeModal) {

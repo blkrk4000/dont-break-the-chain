@@ -104,6 +104,14 @@
         --color-slate-950: 10 10 10;     /* App BG Dark (Nearly Black) */
       }
 
+      /* Feste Höhe statt 100vh: auf iOS (Home-Bildschirm-App) ist 100vh zu hoch und die Seite wackelt */
+      html, body, #root {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+
       body {
         font-family: 'Inter', sans-serif;
         -webkit-font-smoothing: antialiased;
